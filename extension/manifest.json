@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "OTS Meet Tab Audio Capture",
+  "description": "Captures Google Meet tab audio and plays translated Portuguese return audio locally.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "offscreen", "tabCapture"],
+  "host_permissions": [
+    "https://meet.google.com/*",
+    "https://api.openai.com/*",
+    "http://127.0.0.1:45432/*",
+    "http://localhost:45432/*",
+    "http://127.0.0.1:45433/*",
+    "http://localhost:45433/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://api.openai.com http://127.0.0.1:45432 http://localhost:45432 ws://127.0.0.1:45433 ws://localhost:45433"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "OTS Meet Capture: click on a Google Meet tab to start or stop"
+  },
+  "commands": {
+    "start-capture": {
+      "description": "Start capturing audio from the active Google Meet tab"
+    },
+    "stop-capture": {
+      "description": "Stop Google Meet tab audio capture"
+    },
+    "capture-status": {
+      "description": "Report Google Meet tab audio capture status in the extension console"
+    }
+  }
+}
